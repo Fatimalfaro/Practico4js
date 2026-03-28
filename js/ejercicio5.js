@@ -1,11 +1,22 @@
 const persona = {
   nombre: prompt("Nombre"),
   edad: parseInt(prompt("Edad")),
-  dni: parseInt(prompt("DNI")),
+  dni: generarDni(),
   sexo: prompt("Sexo"),
   peso: parseFloat(prompt("Peso")),
   altura: parseFloat(prompt("Altura")),
   anioNacimiento: parseInt(prompt("AñoNacimiento")),
+
+  mostrarDatos: function () {
+    return `<h1>Datos de la persona</h1>
+    Nombre: ${this.nombre} <br>
+    Edad: ${this.edad} <br>
+    DNI: ${this.dni} <br>
+    Sexo: ${this.sexo} <br>
+    Peso: ${this.peso} <br>
+    Altura: ${this.altura} <br>
+    Año de Nacimiento: ${this.anioNacimiento}`;
+  },
 
   mostrarGeneracion: function () {
     const generaciones = [
@@ -44,18 +55,23 @@ const persona = {
     }
     return "No pertenece a ninguna de las generaciones definidas";
   },
+
+  mayorDeEdad: function () {
+    if (this.edad >= 18) {
+      return `${this.nombre} es mayor de edad`;
+    } else {
+      return `${this.nombre} es menor de edad`;
+    }
+  },
+
+  generarDni: function(){
+    return Math.floor(Math.random()*90000000) + 10000000;
+  },
+
 };
 
 const pantalla = document.getElementById("pantalla");
 
-pantalla.innerHTML += `<h3>Datos de la persona</h3>`;
-pantalla.innerHTML += `<p>Nombre: ${persona.nombre}</p>`;
-pantalla.innerHTML += `<p>Edad: ${persona.edad}</p>`;
-pantalla.innerHTML += `<p>DNI: ${persona.dni}</p>`;
-pantalla.innerHTML += `<p>Sexo: ${persona.sexo}</p>`;
-pantalla.innerHTML += `<p>Peso: ${persona.peso}</p>`;
-pantalla.innerHTML += `<p>Altura: ${persona.altura}</p>`;
-pantalla.innerHTML += `<p>Año de nacimiento: ${persona.anioNacimiento}</p>`;
-
-pantalla.innerHTML += `<hr>`;
+pantalla.innerHTML += `<p>${persona.mostrarDatos()}</p>`;
 pantalla.innerHTML += `<p>${persona.mostrarGeneracion()}</p>`;
+pantalla.innerHTML += `<p>${persona.mayorDeEdad()}</p>`;
