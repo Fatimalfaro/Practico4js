@@ -1,3 +1,7 @@
+function generarDni() {
+  return Math.floor(Math.random() * 90000000) + 10000000;
+}
+
 const persona = {
   nombre: prompt("Nombre"),
   edad: parseInt(prompt("Edad")),
@@ -62,10 +66,6 @@ const persona = {
     } else {
       return `${this.nombre} es menor de edad`;
     }
-  },
-
-  generarDni: function(){
-    return Math.floor(Math.random()*90000000) + 10000000;
   },
 
 };
