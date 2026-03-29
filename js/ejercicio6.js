@@ -41,11 +41,28 @@ const libro = {
   },
 };
 
+const libro1 = Object.create(libro);
+const libro2 = Object.create(libro);
+
 const pantalla = document.getElementById("pantalla");
 
-libro.setIsbn = "12345";
-libro.setTitulo = "El Principito";
-libro.setAutor = "Antoine de Saint-Exupéry";
-libro.setNumeroPaginas = 96;
+libro1.setIsbn = "12345";
+libro1.setTitulo = "El Principito";
+libro1.setAutor = "Antoine de Saint-Exupéry";
+libro1.setNumeroPaginas = 96;
 
-pantalla.innerHTML += `<p>${libro.mostrarLibro()}</p>`;
+libro2.isbn = "24785";
+libro2.titulo = "Harry Potter";
+libro2.autor = "J.K. Rowling";
+libro2.numeroPaginas = 500;
+
+pantalla.innerHTML += `<p>${libro1.mostrarLibro()}</p>`;
+pantalla.innerHTML += `<p>${libro2.mostrarLibro()}</p>`;
+
+if(libro1.numeroPaginas > libro2.numeroPaginas){
+    pantalla.innerHTML += `<p>El libro con mas páginas es: ${libro1.titulo}</p>`
+}else if(libro2.numeroPaginas > libro1.numeroPaginas){
+    pantalla.innerHTML += `<p>El libro con mas páginas es: ${libro2.titulo}</p>`
+}else{
+    pantalla.innerHTML += `<p>Ambos libros tienen la misma cantidad de páginas</p>`
+}
