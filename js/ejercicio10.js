@@ -22,7 +22,7 @@ const aeropuerto ={
 
 }
 
-const crearAvion = function(nombre, capacidad, destino) => {
+const crearAvion = (nombre, capacidad, destino) => {
         return{
             nombre,
             capacidad,
