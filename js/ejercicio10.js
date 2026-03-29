@@ -71,3 +71,82 @@ if(nombreAvion!==null){
     pantalla.innerHTML += `<p>Avión no encontrado</p>`;
   }
 }
+
+// const pantalla = document.getElementById("pantalla");
+
+// class Avion {
+//   constructor(nombre, capacidad, destino) {
+//     this.nombre = nombre;
+//     this.capacidad = capacidad;
+//     this.destino = destino;
+//     this.pasajeros = [];
+//   }
+
+//   abordar(pasajero) {
+//     if (this.pasajeros.length < this.capacidad) {
+//       this.pasajeros.push(pasajero);
+//       console.log(`${pasajero} abordó el avión`);
+//       pantalla.innerHTML += `<p>${pasajero} abordó ${this.nombre}</p>`;
+//     } else {
+//       console.log("El avión está lleno");
+//       pantalla.innerHTML += `<p>El avión ${this.nombre} está lleno</p>`;
+//     }
+//   }
+// }
+
+// class Aeropuerto {
+//   constructor(nombreAeropuerto) {
+//     this.nombreAeropuerto = nombreAeropuerto;
+//     this.listaAviones = [];
+//   }
+
+//   agregarAvion(avion) {
+//     this.listaAviones.push(avion);
+//     console.log("Avión agregado");
+//     pantalla.innerHTML += `<p>Avión agregado: ${avion.nombre}</p>`;
+//   }
+
+//   buscarAvion(nombre) {
+//     for (let i = 0; i < this.listaAviones.length; i++) {
+//       if (this.listaAviones[i].nombre === nombre) {
+//         return this.listaAviones[i];
+//       }
+//     }
+//     console.log("No se encontró el avión");
+//     pantalla.innerHTML += `<p>No se encontró el avión</p>`;
+//     return null;
+//   }
+// }
+
+// const aeropuerto = new Aeropuerto("Aeropuerto Internacional");
+
+// const avion1 = new Avion("Avión 1", 2, "Madrid");
+// const avion2 = new Avion("Avión 2", 3, "Roma");
+// const avion3 = new Avion("Avión 3", 1, "París");
+
+// aeropuerto.agregarAvion(avion1);
+// aeropuerto.agregarAvion(avion2);
+// aeropuerto.agregarAvion(avion3);
+
+// const nombreAvion = prompt("Ingrese el nombre del avión");
+
+// if (nombreAvion !== null) {
+//   const avionEncontrado = aeropuerto.buscarAvion(nombreAvion);
+
+//   if (avionEncontrado) {
+//     pantalla.innerHTML += `<p>Avión encontrado: ${avionEncontrado.nombre} - Destino: ${avionEncontrado.destino}</p>`;
+
+//     let seguir = true;
+
+//     while (seguir) {
+//       const pasajero = prompt("Ingrese nombre del pasajero");
+//       if (pasajero === null) break;
+
+//       avionEncontrado.abordar(pasajero);
+
+//       seguir = confirm("¿Desea agregar otro pasajero?");
+//     }
+//   } else {
+//     pantalla.innerHTML += `<p>Avión no encontrado</p>`;
+//   }
+// }
