@@ -49,7 +49,7 @@ const buscarContacto = (nombre) => {
     const contacto = agenda.find((contacto)=>contacto.nombre === nombre);
     if(contacto){
         console.log(`Teléfono de ${nombre}: ${contacto.telefono}`)
-        pantalla.innerHTML += `<p>Teléfono de ${nombre}: ${agenda[i].telefono}</p>`;
+        pantalla.innerHTML += `<p>Teléfono de ${nombre}: ${contacto.telefono}</p>`;
     }else{
       console.log("Contacto no encontrado")
       pantalla.innerHTML += `<p>Contacto no encontrado</p>`;
@@ -58,7 +58,7 @@ const buscarContacto = (nombre) => {
 
 const eliminarContacto = (nombre) => {
   const indice = agenda.findIndex((contacto)=>contacto.nombre === nombre);
-  if(indice !== -1){
+  if(indice !== -1){ //si el contanco existe o sea es distinto de -1 que es no existe
     agenda.splice(indice, 1);
     console.log("Contacto eliminado")
     pantalla.innerHTML += `<p>Contacto eliminado</p>`;
