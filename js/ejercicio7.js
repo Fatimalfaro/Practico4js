@@ -6,25 +6,25 @@ const pantalla = document.getElementById("pantalla");
 const existeContacto = (nombre) => {
   for (let i = 0; i < agenda.length; i++) {
     if (agenda[i].nombre === nombre) {
-      return pantalla.innerHTML += `<p>ya existe un contacto con este nombre</p>`;
-        }else{
-          return pantalla.innerHTML += `<p>No tenes ningun contacto registrado con este nombre</p>`;
-
-        }
-  }
-  
-};
+      return true;
+        } 
+    }
+    
+    return false;
+  };
 
 //Agregar un contacto
 const agregarContacto = (contacto) => {
   if (agenda.length >= 10) {
     console.log("La agenda esta llena");
-    return pantalla.innerHTML += `<p>La agenda esta llena</p>`;;
+    pantalla.innerHTML += `<p>La agenda esta llena</p>`;
+    return;
   }
 
   if (existeContacto(contacto.nombre)) {
     console.log("El contacto ya existe");
-    return pantalla.innerHTML += `<p>El contacto ya existe</p>`;;
+    pantalla.innerHTML += `<p>El contacto ya existe</p>`;
+    return;
   }
 
   agenda.push(contacto);
@@ -59,7 +59,7 @@ const buscarContacto = (nombre) => {
 const eliminarContacto = (nombre) => {
   const indice = agenda.findIndex((contacto)=>contacto.nombre === nombre);
   if(indice !== -1){
-    agenda.slice(indice, 1);
+    agenda.splice(indice, 1);
     console.log("Contacto eliminado")
     pantalla.innerHTML += `<p>Contacto eliminado</p>`;
   }else{
@@ -70,8 +70,9 @@ const eliminarContacto = (nombre) => {
 }
 
 let opcion;
+let continuar=true;
 
-do {
+while(continuar) {
   opcion = prompt(` Ingresa una opción:
 1- Agregar contacto
 2- Existe contacto
@@ -81,22 +82,35 @@ do {
 0- Salir
 `);
 
-if (opcion === null) {
-    console.log("Menú cancelado");
+if (opcion === null || opcion === "0") {
+    console.log("Saliendo...");
+    pantalla.innerHTML += `<p>Saliendo...</p>`;
     break;
   }
 
   switch (opcion) {
     case "1":
       const nombre = prompt("Ingrese nombre");
+      if (nombre === null) break;
+
       const telefono = prompt("Ingrese telefono");
+      if (telefono === null) break;
+
       agregarContacto({ nombre, telefono });
       break;
     
     case "2":
-        const nombreExiste = prompt ("Nombre a buscar");
-        console.log(existeContacto(nombreExiste));
-        break;
+        const nombreExiste = prompt("Nombre a buscar");
+      if (nombreExiste === null) break;
+
+      if (existeContacto(nombreExiste)) {
+        console.log("El contacto existe");
+        pantalla.innerHTML += `<p>El contacto existe</p>`;
+      } else {
+        console.log("El contacto NO existe");
+        pantalla.innerHTML += `<p>El contacto NO existe</p>`;
+      }
+      break;
 
     case "3":
         listarContactos();
@@ -104,20 +118,22 @@ if (opcion === null) {
 
     case "4":
       const nombreBuscar = prompt("Nombre a buscar");
+      if (nombreBuscar === null) break;
       buscarContacto(nombreBuscar);
       break;
 
     case "5":
       const nombreEliminar = prompt("Nombre a eliminar");
+      if (nombreEliminar === null) break;
       eliminarContacto(nombreEliminar);
       break;
 
-    case "0":
-        console.log("Saliendo...");
-        pantalla.innerHTML += `<p>Saliendo...</p>`;
-        break;
     default:
       console.log("Opción inválida");
       pantalla.innerHTML += `<p>Ingresaste una opción invalida</p>`;
   }
-} while (opcion !== "0");
+   continuar = confirm("¿Querés realizar otra operación?");
+} 
+
+console.log("Programa finalizado");
+pantalla.innerHTML += `<p>Programa finalizado</p>`;
