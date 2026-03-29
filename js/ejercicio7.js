@@ -56,6 +56,7 @@ const buscarContacto = (nombre) => {
     }
 }
 
+//Eliminar contacto
 const eliminarContacto = (nombre) => {
   const indice = agenda.findIndex((contacto)=>contacto.nombre === nombre);
   if(indice !== -1){ //si el contanco existe o sea es distinto de -1 que es no existe
