@@ -1,8 +1,8 @@
 const cuenta = {
-    titular: "Alex",
-    saldo: 0,
+  titular: "Alex",
+  saldo: 0,
 
-    ingresar: function (cantidad) {
+  ingresar: function (cantidad) {
     this.saldo += cantidad;
   },
 
@@ -11,15 +11,42 @@ const cuenta = {
   },
 
   informar: function () {
-    return `Titular: ${this.titular} - Saldo: $${this.saldo}`;
+    return `Saldo: $${this.saldo}`;
   },
-
 };
 
-const pantalla = document.getElementById("pantalla")
-pantalla.innerHTML += `<p>${cuenta.informar()}</p>`;
+const pantalla = document.getElementById("pantalla");
+let opcion;
 
-cuenta.ingresar(500)
-cuenta.extraer(350)
+do {
+  opcion = prompt(`Elige una opción:
+1- Consultar saldo
+2- Ingresar dinero
+3- Extraer dinero`);
 
-pantalla.innerHTML += `<p>${cuenta.informar()}</p>`;
+  switch (opcion) {
+    //mostrar saldo
+    case "1":
+      pantalla.innerHTML += `<p>Hola ${cuenta.titular}! Tu saldo actual es: ${cuenta.informar()}</p>`;
+      break;
+
+    //ingresar dinero
+    case "2":
+      const ingreso = prompt("¿Cuánto dinero deseas ingresar?");
+      if (ingreso !== null) {
+        cuenta.ingresar(Number(ingreso));
+        pantalla.innerHTML += `<p>Ingresaste $${ingreso}</p>`;
+      }
+      break;
+    //extraer dinero
+    case "3":
+      const extraccion = prompt("¿Cuánto dinero deseas extraer?");
+      if (extraccion !== null) {
+        cuenta.extraer(Number(extraccion));
+        pantalla.innerHTML += `<p>Retiraste $${extraccion}</p>`;
+      }
+      break;
+    default:
+      pantalla.innerHTML += `<p>Opción inválida</p>`;
+  }
+} while (confirm("¿Queres realizar otra operación?"));
