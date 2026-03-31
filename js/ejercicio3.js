@@ -1,6 +1,6 @@
 const rectangulo = {
-  alto: 10,
-  ancho: 8,
+  alto: 0,
+  ancho: 0,
 
   mostrarPropiedades: function () {
     return `Alto: ${this.alto} - Ancho: ${this.ancho}`;
@@ -22,10 +22,47 @@ const rectangulo = {
 
 const pantalla = document.getElementById("pantalla");
 
-pantalla.innerHTML += `<p>${rectangulo.mostrarPropiedades()}</p>`;
+const altoInicial = prompt("Ingrese el alto del rectangulo")
+const anchoInicial = prompt("Ingrese el ancho del rectangulo")
 
-rectangulo.modificarPropiedades(20, 10);
+if(altoInicial !== null && anchoInicial !== null){
+  rectangulo.modificarPropiedades(Number(altoInicial), Number(anchoInicial));
+}
 
-pantalla.innerHTML += `<p>${rectangulo.mostrarPropiedades()}</p>`;
-pantalla.innerHTML += `<p>Área: ${rectangulo.calcularArea()}</p>`;
-pantalla.innerHTML += `<p>Perímetro: ${rectangulo.calcularPerimetro()}</p>`;
+let opcion;
+do{
+  opcion = prompt(`Elige una opción:
+1- Ver propiedades del rectangulo
+2- Modificar alto y ancho
+3- Calcular área
+4- Calcular perímetro`)
+
+switch (opcion) {
+  case "1":
+    pantalla.innerHTML += `<p>${rectangulo.mostrarPropiedades()}</p>`;    
+    break;
+
+  case "2":
+    const nuevoAlto = prompt("Ingrese un nuevo valor para el alto del rectangulo")
+    const nuevoAncho = prompt("Ingrese un nuevo valor para el ancho del rectangulo")
+
+    if(nuevoAlto!==null && nuevoAncho!==null){
+      rectangulo.modificarPropiedades(Number(nuevoAlto), Number(nuevoAncho))
+    }
+    pantalla.innerHTML += `<p>Se modificaron las propiedades del rectangulo: Alto: ${nuevoAlto} - Ancho: ${nuevoAncho}</p>`;    
+    break;
+
+  case "3":
+    pantalla.innerHTML += `<p>Área: ${rectangulo.calcularArea()}</p>`;    
+    break;
+  
+  case "4":
+    pantalla.innerHTML += `<p>Perimetro: ${rectangulo.calcularPerimetro()}</p>`;    
+    break;
+
+  default:
+    pantalla.innerHTML += `<p>Opción Inválida</p>`; 
+    break;
+}
+
+}while (confirm("Quieres realizar otra operación"))
