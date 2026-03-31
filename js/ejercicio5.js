@@ -1,5 +1,11 @@
 function generarDni() {
-  return Math.floor(Math.random() * 90000000) + 10000000;
+  const ingreso = prompt("DNI");
+
+  if (ingreso === "" || ingreso === null) {
+    return Math.floor(Math.random() * 90000000) + 10000000;
+  } else {
+    return ingreso;
+  }
 }
 
 const persona = {
@@ -18,7 +24,7 @@ const persona = {
     DNI: ${this.dni} <br>
     Sexo: ${this.sexo} <br>
     Peso: ${this.peso} <br>
-    Altura: ${this.altura} <br>
+    Altura (Si es bebé ingrese la altura en cm): ${this.altura} <br>
     Año de Nacimiento: ${this.anioNacimiento}`;
   },
 
@@ -48,7 +54,24 @@ const persona = {
         nombre: "Generación Y (Millennials)",
         rasgo: "Frustación",
       },
-      { min: 1994, max: 2010, nombre: "Generación Z", rasgo: "Irreverencia" },
+      { 
+        min: 1994, 
+        max: 2010, 
+        nombre: "Generación Z", 
+        rasgo: "Irreverencia" 
+      },
+      { 
+        min: 2011, 
+        max: 2024, 
+        nombre: "Generación Alfa", 
+        rasgo: "Hiperconectividad" 
+      },
+      { 
+        min: 2025, 
+        max: 2039, 
+        nombre: "Generación Beta", 
+        rasgo: "Adaptabilidad" 
+      },
     ];
     for (let i = 0; i < generaciones.length; i++) {
       const gen = generaciones[i];
