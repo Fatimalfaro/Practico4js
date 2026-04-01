@@ -4,40 +4,8 @@ const libro = {
   autor: "",
   numeroPaginas: 0,
 
-  get getIsbn() {
-    return libro.isbn;
-  },
-
-  get getTitulo() {
-    return libro.titulo;
-  },
-
-  get getAutor() {
-    return libro.autor;
-  },
-
-  get getNumeroPaginas() {
-    return libro.numeroPaginas;
-  },
-
-  set setIsbn(nuevoIsbn) {
-    this.isbn = nuevoIsbn;
-  },
-
-  set setTitulo(nuevoTitulo) {
-    this.titulo = nuevoTitulo;
-  },
-
-  set setAutor(nuevoAutor) {
-    this.autor = nuevoAutor;
-  },
-
-  set setNumeroPaginas(nuevoNumeroPaginas) {
-    this.numeroPaginas = nuevoNumeroPaginas;
-  },
-
   mostrarLibro: function () {
-    return `El libro ${this.titulo} con ISBN ${this.isbn} creador por el autor ${this.autor} tiene ${this.numeroPaginas} páginas`;
+    return `El libro ${this.titulo} con ISBN ${this.isbn} creado por el autor ${this.autor} tiene ${this.numeroPaginas} páginas`;
   },
 };
 
@@ -46,15 +14,15 @@ const libro2 = Object.create(libro);
 
 const pantalla = document.getElementById("pantalla");
 
-libro1.setIsbn = "12345";
-libro1.setTitulo = "El Principito";
-libro1.setAutor = "Antoine de Saint-Exupéry";
-libro1.setNumeroPaginas = 96;
+libro1.isbn = prompt("Ingrese el ISBN del libro 1")
+libro1.titulo = prompt("Ingrese el titulo del libro 1")
+libro1.autor = prompt("Ingrese el autor del libro 1")
+libro1.numeroPaginas = prompt("Ingrese el número de páginas del libro 1")
 
-libro2.isbn = "24785";
-libro2.titulo = "Harry Potter";
-libro2.autor = "J.K. Rowling";
-libro2.numeroPaginas = 500;
+libro2.isbn = prompt("Ingrese el ISBN del libro 2")
+libro2.titulo = prompt("Ingrese el titulo del libro 2")
+libro2.autor = prompt("Ingrese el autor del libro 2")
+libro2.numeroPaginas = prompt("Ingrese el número de páginas del libro 2")
 
 pantalla.innerHTML += `<p>${libro1.mostrarLibro()}</p>`;
 pantalla.innerHTML += `<p>${libro2.mostrarLibro()}</p>`;
