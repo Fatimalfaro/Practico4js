@@ -1,3 +1,15 @@
+//6- Crear un objeto “libro” que contenga al menos las siguientes propiedades:
+// ISBN
+// Título
+// Autor
+// Número de páginas
+// Crear el método mostrarLibro() para mostrar la información relativa al libro con 
+// el siguiente formato:
+// “El libro xxx con ISBN xxx creado por el autor xxx tiene páginas xxx”
+// Crear al menos 2 objetos libros y utilizar el método mostrarLibro();
+// Por último, indicar cuál de los 2 objetos “libros” tiene más páginas.
+
+
 const libro = {
   isbn: "",
   titulo: "",

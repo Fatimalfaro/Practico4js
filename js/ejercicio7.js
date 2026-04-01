@@ -1,3 +1,23 @@
+//7- Nos piden realizar una agenda telefónica de contactos.
+// Un contacto está definido por un nombre y un teléfono. Se considera que un contacto es 
+// igual a otro cuando sus nombres son iguales.
+// Una agenda de contactos está formada por un conjunto de contactos. Se podrá crear de dos 
+// formas, indicando nosotros el tamaño o con un tamaño por defecto (10).
+// Las acciones que se pueden realizar con la agenda serán los siguientes:
+// aniadirContacto(Contacto): Añade un contacto a la agenda, sino la agenda no puede 
+// almacenar más contactos indicar por pantalla.
+// existeContacto(Contacto): indica si el contacto pasado existe o no.
+// listarContactos(): Lista toda la agenda
+// buscarContacto(nombre): busca un contacto por su nombre y muestra su teléfono.
+// eliminarContacto(Contacto c): elimina el contacto de la agenda, indica si se ha eliminado 
+// o no por pantalla
+// agendaLlena(): indica si la agenda está llena.
+// huecosLibres(): indica cuántos contactos más podemos ingresar.
+// Crea un menú con opciones que serán seleccionadas por el usuario usando un prompt, 
+// las salidas de las operaciones seleccionadas por el usuario se pueden mostrar en 
+// pantalla y/o  por consola.
+
+
 const agenda = [];
 const pantalla = document.getElementById("pantalla");
 
@@ -5,7 +25,7 @@ const pantalla = document.getElementById("pantalla");
 //Existe contacto?
 const existeContacto = (nombre) => {
   for (let i = 0; i < agenda.length; i++) {
-    if (agenda[i].nombre === nombre) {
+    if (agenda[i].nombre.toLowerCase() === nombre.toLowerCase()) {
       return true;
         } 
     }
@@ -22,18 +42,23 @@ const agregarContacto = (contacto) => {
   }
 
   if (existeContacto(contacto.nombre)) {
-    console.log("El contacto ya existe");
+    console.log(`El contacto ${contacto.nombre} ya existe`);
     pantalla.innerHTML += `<p>El contacto ya existe</p>`;
     return;
   }
 
   agenda.push(contacto);
-  console.log("Contacto agregado");
-  pantalla.innerHTML += `<p>Contacto agregado con éxito</p>`;
+  console.log(`El contacto ${contacto.nombre} fue agregado con éxito`);
+  pantalla.innerHTML += `<p>El contacto ${contacto.nombre} fue agregado con éxito</p>`;
 };
 
 //listar contactos 
 const listarContactos = () => {
+  if (agenda.length === 0) {
+    console.log("No hay contactos");
+    pantalla.innerHTML += `<p>No hay contactos</p>`;
+    return;
+  }
   console.log("Lista de contactos:");
   pantalla.innerHTML += `<h3>Lista de contactos</h3>`;
 
@@ -70,16 +95,25 @@ const eliminarContacto = (nombre) => {
   
 }
 
-let opcion;
-let continuar=true;
+const agendaLLena = () =>{
+  return agenda.length >= 10;
+};
 
-while(continuar) {
+const huecosLibres = () =>{
+  return 10-agenda.length; 
+}
+
+let opcion;
+
+do{
   opcion = prompt(` Ingresa una opción:
 1- Agregar contacto
 2- Existe contacto
 3- Listar contactos
 4- Buscar contacto
 5- Eliminar contacto
+6- Ver si la agenda esta llena
+7- Ver huecos libres en la agenda
 0- Salir
 `);
 
@@ -129,12 +163,26 @@ if (opcion === null || opcion === "0") {
       eliminarContacto(nombreEliminar);
       break;
 
+    case "6":
+      if(agendaLLena()){
+        console.log("La agenda esta llena")
+        pantalla.innerHTML += `<p>La agenda está llena</p>`;
+      } else{
+        console.log("La agenda aun no esta llena")
+        pantalla.innerHTML += `<p>La agenda aun no está llena</p>`;
+      }
+      break;
+
+    case "7":
+      console.log(`Quedan ${huecosLibres()} espacios libres`);
+      pantalla.innerHTML += `<p>Quedan ${huecosLibres()} espacios libres</p>`;
+      break;
+
     default:
       console.log("Opción inválida");
       pantalla.innerHTML += `<p>Ingresaste una opción invalida</p>`;
-  }
-   continuar = confirm("¿Querés realizar otra operación?");
-} 
+  }  
+}while(confirm("¿Querés realizar otra operación?"));
 
 console.log("Programa finalizado");
 pantalla.innerHTML += `<p>Programa finalizado</p>`;

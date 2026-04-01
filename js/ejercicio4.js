@@ -1,3 +1,11 @@
+//4- Escribe un programa para crear objetos ”producto”. Estos objetos, deben presentar las 
+// propiedades código, nombre y precio, además del método imprime datos, el cual escribe por
+// pantalla los valores de sus propiedades.
+// Crea tres objetos “producto” y guárdalas en un array.
+// Por último, utilice el método imprime datos para mostrar por pantalla los valores de los 
+// tres objetos.
+
+
 const producto = {
   codigo: "",
   nombre: "",

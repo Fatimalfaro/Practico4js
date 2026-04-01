@@ -1,3 +1,8 @@
+//3-Escribe un programa para que permita crear objetos “rectángulos”, con las propiedades 
+//de alto y ancho, mas los métodos necesarios para modificar y mostrar sus propiedades, 
+//calcular el perímetro y el área
+
+
 const rectangulo = {
   alto: 0,
   ancho: 0,
